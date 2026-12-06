@@ -20,6 +20,10 @@ A mobile-first, open-source microscopic survival game. Explore a procedurally po
 - Four advanced mutation branches, each unlocked after two ranks in its prerequisite.
 - Daily UTC seeded challenge (Amoeba, Normal, 2,000 points) with a separate local daily record; no online leaderboard.
 - Eight achievements persisted locally in the Field Journal.
+- Three AI archetypes: evasive grazers, fast hunters and heavy sentinels.
+- Rotating bosses: Abyss Leviathan, Crystal Warden and Vortex Reaper.
+- Timed nutrient blooms, swift currents and spore storms.
+- Five cosmetic skins (native plus four achievement unlocks) persisted on-device.
 - 24 roaming AI organisms and 210 replenishing nutrients in a bounded arena.
 - Four repeatable mutations: speed, vitality, metabolism and dash cooldown.
 - Procedural world population, predator/prey interactions and personal best scores.
@@ -50,6 +54,8 @@ With Node.js 22 or newer:
 node --test tests/*.test.mjs
 ```
 
+Browser smoke tests (desktop and emulated mobile Chromium, including offline reload) run in CI. To run locally, install `playwright@1.58.2`, install Chromium with `npx playwright install chromium`, start the local server on port 8000, and run `node tests/browser-smoke.mjs`.
+
 ## Deploy to GitHub Pages
 
 Under Settings → Pages → Build and deployment, select **Deploy from a branch**, `main`, and `/ (root)`, then save. All runtime paths are relative and support project subdirectories. HTTPS or localhost is required for service workers.
@@ -60,7 +66,7 @@ Under Settings → Pages → Build and deployment, select **Deploy from a branch
 
 ## Release status
 
-v0.3.0 adds playable species, active abilities, advanced mutation branches, difficulty settings and daily seeded challenges. This remains an early playable release. Multiplayer and permanent across-run mutation progression are future scope. Browser support and mobile installation need broader real-device validation.
+v0.4.0 adds enemy archetypes, rotating bosses, environmental events, cosmetic progression and browser smoke tests. Multiplayer and permanent stat progression remain future scope. This is a development release. Browser support and mobile installation need broader real-device validation.
 
 ## Licence
 

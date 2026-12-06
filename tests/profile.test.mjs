@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {normalizeProfile,selectSkin,skinColor} from '../profile.mjs';
+test('invalid and locked skins fall back to native',()=>{assert.equal(normalizeProfile({skin:'missing'},8).skin,'native');assert.equal(normalizeProfile({skin:'spectral'},7).skin,'native');assert.equal(normalizeProfile(null,NaN).skin,'native')});
+test('achievement thresholds unlock cosmetic tiers',()=>{assert.equal(normalizeProfile(null,0).available.length,1);assert.equal(normalizeProfile(null,8).available.length,5);assert.equal(selectSkin('aurora',4).skin,'aurora');assert.equal(selectSkin('aurora',3).skin,'native')});
+test('native retains species color, cosmetics override only color',()=>{assert.equal(skinColor('native',0,'#abc'),'#abc');assert.equal(skinColor('solar',2,'#abc'),'#ffca73')});

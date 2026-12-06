@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.4.0
+
+- Grazer, hunter and sentinel archetypes with distinct movement and damage.
+- Three rotating bosses with different speed, damage and vitality.
+- Deterministic environmental events and HUD countdowns.
+- Achievement-based cosmetic laboratory with five skins and local persistence.
+- Bounded dash particles, hazard rendering culling, updated service-worker cache.
+- Ten additional unit tests and desktop/mobile Chromium smoke tests, including offline reload.
+
 ## v0.3.0
 
 - Three playable species, each with distinct stats and one special ability.
