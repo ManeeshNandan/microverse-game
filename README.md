@@ -24,9 +24,10 @@ A mobile-first, open-source microscopic survival game. Explore a procedurally po
 - Relaxed, Normal and Hard difficulty; separate local best scores by difficulty.
 - Four advanced mutation branches, each unlocked after two ranks in its prerequisite.
 - Daily UTC seeded challenge (Amoeba, Normal, 2,000 points) with a separate local daily record; no online leaderboard.
-- Eight achievements persisted locally in the Field Journal.
+- Ten achievements persisted locally in the Field Journal.
 - Three AI archetypes: evasive grazers, fast hunters and heavy sentinels.
-- Rotating bosses: Abyss Leviathan, Crystal Warden and Vortex Reaper.
+- Rotating bosses: Abyss Leviathan (three-shot volley), Crystal Warden (radial ring), Vortex Reaper (fast aimed lance). Telegraphs precede attacks; dash and shield block projectiles.
+- Portable JSON progress backup (Settings → Backup & restore). Imports merge achievements and take maximum campaign/stat/score values instead of summing; imported preferences replace local ones. Up to 365 daily records are exported. Active checkpoints are excluded.
 - Timed nutrient blooms, swift currents and spore storms.
 - Five cosmetic skins (native plus four achievement unlocks) persisted on-device.
 - 24 roaming AI organisms and 210 replenishing nutrients in a bounded arena.
@@ -71,7 +72,7 @@ Under Settings → Pages → Build and deployment, select **Deploy from a branch
 
 ## Release status
 
-v0.6.0 adds survival save/resume, Time Attack and game preferences. Multiplayer, progress export/import and advanced boss attacks remain future scope. This is a development release. Browser support and mobile installation need broader real-device validation.
+v0.7.0 adds telegraphed boss projectiles, new achievements and progress backup/import. Survival checkpoints migrate from v1 to v2. Multiplayer and additional environmental hazards remain future scope. This is a development release. Browser support and mobile installation need broader real-device validation.
 
 ## Licence
 

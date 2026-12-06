@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.7.0
+
+- Three distinct telegraphed boss projectile patterns, dash and shield defense.
+- Two new achievements and bounded projectile simulation.
+- Version 2 survival checkpoints with v1 migration.
+- Portable JSON progress backup/import with review, allowlisted keys and conservative merge.
+- Ten added regression tests and expanded browser smoke tests.
+
 ## v0.6.0
 
 - Explicit survival checkpoints with validated versioned state and RNG restoration.
