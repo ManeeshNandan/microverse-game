@@ -1,12 +1,32 @@
 import { chromium,firefox,webkit } from 'playwright';
 import assert from 'node:assert/strict';
+import {createServer} from 'node:http';
+import {readFile} from 'node:fs/promises';
+import {once} from 'node:events';
+const staticFiles=new Set(['index.html','style.css','engine.mjs','game.mjs','profile.mjs','campaign.mjs','save.mjs','backup.mjs','tutorial.mjs','sw.js','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png']);
+async function origin(){const server=createServer(async(req,res)=>{const path=new URL(req.url,'http://localhost').pathname.slice(1)||'index.html';if(!staticFiles.has(path)){res.writeHead(404).end();return}try{const data=await readFile(new URL('../'+path,import.meta.url));const ext=path.split('.').pop();res.writeHead(200,{'Content-Type':({html:'text/html',css:'text/css',mjs:'text/javascript',js:'text/javascript',webmanifest:'application/manifest+json',svg:'image/svg+xml',png:'image/png'})[ext],'Cache-Control':'no-store'}).end(data)}catch{res.writeHead(500).end()}});server.listen(0,'127.0.0.1');await once(server,'listening');return {server,url:'http://127.0.0.1:'+server.address().port+'/'}}
+let activeServer;
 const name=process.env.BROWSER||'chromium';const engines={chromium,firefox,webkit};if(!Object.hasOwn(engines,name))throw Error('Unsupported browser');const browser=await engines[name].launch({headless:true});
 try{
  for(const options of [{viewport:{width:1280,height:800}},{viewport:{width:390,height:844},...(name==='firefox'?{}:{isMobile:true}),hasTouch:true,deviceScaleFactor:2}]){
-  const context=await browser.newContext(options);
+  const {server,url}=await origin();activeServer=server;const context=await browser.newContext(options);
   const page=await context.newPage();
   const errors=[];page.on('pageerror',err=>errors.push(err.message));
-  await page.goto('http://127.0.0.1:8000/');
+  await page.goto(url);
+  await page.locator('#tutorial').click();
+  await page.locator('#train-start').click();
+  await page.waitForFunction(()=>document.querySelector('#challenge-progress').textContent.includes('TRAINING 1/5'));
+  await page.keyboard.down('ArrowRight');
+  await page.waitForFunction(()=>document.querySelector('#challenge-progress').textContent.includes('TRAINING 2/5'));
+  await page.keyboard.up('ArrowRight');
+  await page.locator('#boost').click();
+  await page.waitForFunction(()=>document.querySelector('#challenge-progress').textContent.includes('TRAINING 3/5'));
+  await page.locator('#special').click();
+  await page.waitForFunction(()=>document.querySelector('#challenge-progress').textContent.includes('TRAINING 4/5'));
+  await page.locator('#pause').click();
+  assert.equal(await page.locator('#save-exit').count(),0);
+  await page.locator('#quit').click();
+  assert.equal(await page.evaluate(()=>localStorage.getItem('microverse-progress')),null);
   await page.locator('#start').click();
   assert.equal(await page.locator('#species-ciliate').isDisabled(),true);
   assert.equal(await page.locator('#species-rotifer').isDisabled(),true);
@@ -80,11 +100,12 @@ try{
   await page.waitForFunction(()=>document.querySelector('#challenge-progress').textContent.includes('DAILY'));
   await page.evaluate(()=>navigator.serviceWorker.ready.then(()=>true));
   await page.waitForFunction(()=>!!navigator.serviceWorker.controller,{},{timeout:15000});
-  await context.setOffline(true);
+  const closed=once(server,'close');server.close();server.closeAllConnections();await closed;activeServer=null;
+  await assert.rejects(fetch(url));
   await page.reload({waitUntil:'load'});
   await page.locator('#start').waitFor({state:'visible'});
   assert.deepEqual(errors,[]);
   await context.close();
   console.log('Browser smoke passed:',name,options.viewport);
  }
-}finally{await browser.close();}
+}finally{if(activeServer){activeServer.close();activeServer.closeAllConnections();}await browser.close();}

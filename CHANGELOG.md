@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.9.0
+
+- Interactive five-step training lab, isolated from player progression.
+- Species-specific rendering details, reduced-motion behavior, focus and progress accessibility.
+- Minimap update throttling and ice-pool visibility culling.
+- Long-running seeded simulation and tutorial unit tests.
+- Offline CI now stops the actual loopback origin before reload; all three browser jobs remain required.
+- Cache namespace and root navigation fallback updated.
+
 ## v0.8.0
 
 - Sunlit Garden and Cryogenic Trench regions, ice pools and minimap updates.

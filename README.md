@@ -13,6 +13,8 @@ A mobile-first, open-source microscopic survival game. Explore a procedurally po
 ## Features
 
 - Touch joystick, keyboard controls and a dash ability.
+- Interactive five-step training lab that does not affect progression or records.
+- Species-specific visual details, reduced-motion animation behavior, accessible progress indicators and visible focus.
 - Five distinct biomes, toxic blooms, movement-slowing ice pools, nutrient-rich Sunlit Garden and a live minimap.
 - Abyss Leviathan boss encounters starting at generation 4. Dash into the boss to deal damage; each dash can hit once. Further encounters unlock three generations after a defeat.
 - Six playable species: Amoeba (regeneration), Flagellate (venom slow), Tardigrade (shield), plus unlockable Ciliate (nutrient magnet) Rotifer (overdrive) and Euglena (solar surge).
@@ -60,7 +62,7 @@ With Node.js 22 or newer:
 node --test tests/*.test.mjs
 ```
 
-Browser smoke tests (Chromium, Firefox and WebKit with desktop and mobile-sized viewports, including offline reload) run in CI. Firefox does not emulate mobile browser mode. To run locally, install `playwright@1.58.2`, install Chromium with `npx playwright install chromium`, start the local server on port 8000, and run `node tests/browser-smoke.mjs`.
+Browser smoke tests (Chromium, Firefox and WebKit with desktop and mobile-sized viewports, including offline reload) run in CI. Firefox does not emulate mobile browser mode. To run locally, install `playwright@1.58.2`, install Chromium with `npx playwright install chromium`, and run `node tests/browser-smoke.mjs`. The smoke test starts its own loopback server and stops it before offline reload. Use `BROWSER=firefox` or `BROWSER=webkit` with the corresponding installed browser. Extended seeded simulation tests exercise bounded populations and checkpoint restoration.
 
 ## Deploy to GitHub Pages
 
@@ -72,7 +74,7 @@ Under Settings → Pages → Build and deployment, select **Deploy from a branch
 
 ## Release status
 
-v0.8.0 expands the ecosystem to five biomes, adds capped enemy pressure, two missions, one species and a three-browser CI matrix. The existing save schema and progress identifiers are preserved. Multiplayer remains future scope. This is a development release. Browser support and mobile installation need broader real-device validation.
+v0.9.0 is a release-preparation build adding training, accessibility, rendering refinements and longer-running regression checks. The existing save and progress schemas remain intact. Multiplayer remains future scope. Browser support and mobile installation need broader real-device validation.
 
 ## Licence
 
