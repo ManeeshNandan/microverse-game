@@ -13,6 +13,9 @@ A mobile-first, open-source microscopic survival game. Explore a procedurally po
 ## Features
 
 - Touch joystick, keyboard controls and a dash ability.
+- Three distinct biomes, toxic blooms and a live minimap.
+- Abyss Leviathan boss encounters starting at generation 4. Dash into the boss to deal damage; each dash can hit once. Further encounters unlock three generations after a defeat.
+- Five achievements persisted locally in the Field Journal.
 - 24 roaming AI organisms and 210 replenishing nutrients in a bounded arena.
 - Four repeatable mutations: speed, vitality, metabolism and dash cooldown.
 - Procedural world population, predator/prey interactions and personal best scores.
@@ -52,7 +55,7 @@ Under Settings → Pages → Build and deployment, select **Deploy from a branch
 
 ## Release status
 
-v0.1.0 is an initial playable prototype, not a production-qualified release. Multiplayer, boss organisms, biomes and persistent evolutionary trees are future scope. Browser support and mobile installation need broader real-device validation.
+v0.2.0 adds exploration, environmental hazards, boss combat and persistent achievements. This is an early playable release, not a production-qualified release. Multiplayer, expanded species and persistent evolutionary trees remain future scope. Browser support and mobile installation need broader real-device validation.
 
 ## Licence
 

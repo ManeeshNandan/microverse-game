@@ -10,5 +10,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --check game.mjs && node --check sw.js
+      - run: node --check engine.mjs && node --check game.mjs && node --check sw.js
       - run: node --test tests/*.test.mjs
