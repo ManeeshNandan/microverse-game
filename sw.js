@@ -1,4 +1,16 @@
-const CACHE='microverse-v0.9.0',FILES=['./','./index.html','./style.css','./engine.mjs','./profile.mjs','./campaign.mjs','./save.mjs','./backup.mjs','./tutorial.mjs','./game.mjs','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png'];
-self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES))));
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('microverse-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
-self.addEventListener('fetch',e=>{const request=e.request;if(request.method!=='GET'||!request.url.startsWith(self.registration.scope))return;e.respondWith((async()=>{const cache=await caches.open(CACHE);const hit=await cache.match(request);if(hit)return hit;if(request.mode==='navigate'){const url=new URL(request.url),root=new URL(self.registration.scope);if(url.pathname===root.pathname||url.pathname===root.pathname+'index.html'){const fallback=await cache.match(new URL('./index.html',root).href);if(fallback)return fallback;}}return fetch(request);})());});
+// Keep caches scoped to this installation, including GitHub Pages project subdirectories.
+const PREFIX='microverse-'+encodeURIComponent(self.registration.scope)+'-';
+const CACHE=PREFIX+'v1.0.0-rc.1',FILES=['./','./index.html','./style.css','./engine.mjs','./profile.mjs','./campaign.mjs','./save.mjs','./backup.mjs','./tutorial.mjs','./game.mjs','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png'];
+self.addEventListener('install',event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.addAll(FILES.map(path=>new Request(new URL(path,self.registration.scope),{cache:'reload'})));})()));
+self.addEventListener('activate',event=>event.waitUntil((async()=>{const names=await caches.keys();await Promise.all(names.filter(name=>name.startsWith(PREFIX)&&name!==CACHE).map(name=>caches.delete(name)));await self.clients.claim();})()));
+self.addEventListener('fetch',event=>{
+ const request=event.request,root=new URL(self.registration.scope),url=new URL(request.url);
+ if(request.method!=='GET'||url.origin!==root.origin||!url.pathname.startsWith(root.pathname))return;
+ event.respondWith((async()=>{
+  const cache=await caches.open(CACHE);
+  if(request.mode==='navigate'&&(url.pathname===root.pathname||url.pathname===root.pathname+'index.html')){
+   const shell=await cache.match(new URL('index.html',root).href);if(shell)return shell;
+  }
+  const hit=await cache.match(request);return hit||fetch(request);
+ })());
+});

@@ -4,14 +4,14 @@ import {createServer} from 'node:http';
 import {readFile} from 'node:fs/promises';
 import {once} from 'node:events';
 const staticFiles=new Set(['index.html','style.css','engine.mjs','game.mjs','profile.mjs','campaign.mjs','save.mjs','backup.mjs','tutorial.mjs','sw.js','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png']);
-async function origin(){const server=createServer(async(req,res)=>{const path=new URL(req.url,'http://localhost').pathname.slice(1)||'index.html';if(!staticFiles.has(path)){res.writeHead(404).end();return}try{const data=await readFile(new URL('../'+path,import.meta.url));const ext=path.split('.').pop();res.writeHead(200,{'Content-Type':({html:'text/html',css:'text/css',mjs:'text/javascript',js:'text/javascript',webmanifest:'application/manifest+json',svg:'image/svg+xml',png:'image/png'})[ext],'Cache-Control':'no-store'}).end(data)}catch{res.writeHead(500).end()}});server.listen(0,'127.0.0.1');await once(server,'listening');return {server,url:'http://127.0.0.1:'+server.address().port+'/'}}
+async function origin(prefix='/'){const server=createServer(async(req,res)=>{const pathname=new URL(req.url,'http://localhost').pathname;if(!pathname.startsWith(prefix)){res.writeHead(404).end();return}const path=pathname.slice(prefix.length)||'index.html';if(!staticFiles.has(path)){res.writeHead(404).end();return}try{const data=await readFile(new URL('../'+path,import.meta.url));const ext=path.split('.').pop();res.writeHead(200,{'Content-Type':({html:'text/html',css:'text/css',mjs:'text/javascript',js:'text/javascript',webmanifest:'application/manifest+json',svg:'image/svg+xml',png:'image/png'})[ext],'Cache-Control':'no-store'}).end(data)}catch{res.writeHead(500).end()}});server.listen(0,'127.0.0.1');await once(server,'listening');return {server,url:'http://127.0.0.1:'+server.address().port+prefix}}
 let activeServer;
 const name=process.env.BROWSER||'chromium';const engines={chromium,firefox,webkit};if(!Object.hasOwn(engines,name))throw Error('Unsupported browser');const browser=await engines[name].launch({headless:true});
 try{
  for(const options of [{viewport:{width:1280,height:800}},{viewport:{width:390,height:844},...(name==='firefox'?{}:{isMobile:true}),hasTouch:true,deviceScaleFactor:2}]){
-  const {server,url}=await origin();activeServer=server;const context=await browser.newContext(options);
+  const {server,url}=await origin(options.isMobile||options.hasTouch?'/microverse-game/':'/');activeServer=server;const context=await browser.newContext(options);
   const page=await context.newPage();
-  const errors=[];page.on('pageerror',err=>errors.push(err.message));
+  const errors=[];page.on('pageerror',err=>errors.push(err.message));await page.addInitScript(()=>{window.cspErrors=[];document.addEventListener('securitypolicyviolation',e=>window.cspErrors.push(e.violatedDirective));});
   await page.goto(url);
   await page.locator('#tutorial').click();
   await page.locator('#train-start').click();
@@ -23,10 +23,13 @@ try{
   await page.waitForFunction(()=>document.querySelector('#challenge-progress').textContent.includes('TRAINING 3/5'));
   await page.locator('#special').click();
   await page.waitForFunction(()=>document.querySelector('#challenge-progress').textContent.includes('TRAINING 4/5'));
-  await page.locator('#pause').click();
-  assert.equal(await page.locator('#save-exit').count(),0);
-  await page.locator('#quit').click();
+  await page.keyboard.down('ArrowLeft');
+  await page.locator('#mut-armor').waitFor({state:'visible',timeout:10000});
+  await page.keyboard.up('ArrowLeft');
+  await page.locator('#mut-armor').click();
+  await page.locator('#training-done').click();
   assert.equal(await page.evaluate(()=>localStorage.getItem('microverse-progress')),null);
+  assert.equal(await page.evaluate(()=>localStorage.getItem('microverse-achievements')),null);
   await page.locator('#start').click();
   assert.equal(await page.locator('#species-ciliate').isDisabled(),true);
   assert.equal(await page.locator('#species-rotifer').isDisabled(),true);
@@ -100,10 +103,17 @@ try{
   await page.waitForFunction(()=>document.querySelector('#challenge-progress').textContent.includes('DAILY'));
   await page.evaluate(()=>navigator.serviceWorker.ready.then(()=>true));
   await page.waitForFunction(()=>!!navigator.serviceWorker.controller,{},{timeout:15000});
+  assert.deepEqual(await page.evaluate(()=>window.cspErrors),[]);
+  const cacheState=await page.evaluate(async()=>{const names=await caches.keys();const name=names.find(n=>n.endsWith('v1.0.0-rc.1'));const c=await caches.open(name);return {name,count:(await c.keys()).length};});
+  assert.ok(cacheState.name.includes(encodeURIComponent(url)));assert.equal(cacheState.count,14);
   const closed=once(server,'close');server.close();server.closeAllConnections();await closed;activeServer=null;
   await assert.rejects(fetch(url));
-  await page.reload({waitUntil:'load'});
+  await page.goto(url+'?offline=1',{waitUntil:'load'});
   await page.locator('#start').waitFor({state:'visible'});
+  await page.locator('#start').click();
+  await page.locator('#launch').click();
+  await page.locator('#controls').waitFor({state:'visible'});
+  assert.deepEqual(await page.evaluate(()=>window.cspErrors),[]);
   assert.deepEqual(errors,[]);
   await context.close();
   console.log('Browser smoke passed:',name,options.viewport);

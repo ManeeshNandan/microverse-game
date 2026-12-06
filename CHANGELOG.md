@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.0.0-rc.1
+
+- Scope-specific offline caches, fresh install requests and cached root navigation with query strings.
+- Same-origin content security policy and read-only CI checkout credentials.
+- Full training completion browser coverage and offline play at root and project subpaths.
+- Release integrity tests, host simulation benchmark and high-severity audit of pinned browser test dependency.
+- Feature freeze, security model and release qualification checklist.
+
 ## v0.9.0
 
 - Interactive five-step training lab, isolated from player progression.

@@ -2,6 +2,8 @@
 
 **Start microscopic. Evolve. Survive. Dominate.**
 
+[![Game checks](https://github.com/ManeeshNandan/microverse-game/actions/workflows/ci.yml/badge.svg)](https://github.com/ManeeshNandan/microverse-game/actions/workflows/ci.yml) · MIT · HTML5 Canvas · Offline-capable
+
 A mobile-first, open-source microscopic survival game. Explore a procedurally populated ecosystem, absorb nutrients, consume weaker organisms, escape predators and mutate your cell.
 
 ## Play
@@ -17,7 +19,7 @@ A mobile-first, open-source microscopic survival game. Explore a procedurally po
 - Species-specific visual details, reduced-motion animation behavior, accessible progress indicators and visible focus.
 - Five distinct biomes, toxic blooms, movement-slowing ice pools, nutrient-rich Sunlit Garden and a live minimap.
 - Abyss Leviathan boss encounters starting at generation 4. Dash into the boss to deal damage; each dash can hit once. Further encounters unlock three generations after a defeat.
-- Six playable species: Amoeba (regeneration), Flagellate (venom slow), Tardigrade (shield), plus unlockable Ciliate (nutrient magnet) Rotifer (overdrive) and Euglena (solar surge).
+- Six playable species: Amoeba (regeneration), Flagellate (venom slow), Tardigrade (shield), plus unlockable Ciliate (nutrient magnet), Rotifer (overdrive) and Euglena (solar surge).
 - Seven sequential campaign missions with fixed seeds, local completion records and species rewards.
 - Lifetime statistics for ended runs, and a fictional in-game organism index.
 - One explicit survival save checkpoint, preserving mutations, position, enemy population, boss state and deterministic RNG. Resume consumes the checkpoint; daily, campaign and Time Attack runs cannot be saved.
@@ -74,7 +76,7 @@ Under Settings → Pages → Build and deployment, select **Deploy from a branch
 
 ## Release status
 
-v0.9.0 is a release-preparation build adding training, accessibility, rendering refinements and longer-running regression checks. The existing save and progress schemas remain intact. Multiplayer remains future scope. Browser support and mobile installation need broader real-device validation.
+**v1.0.0-rc.1** is the first feature-frozen release candidate. See [release qualification](docs/RELEASE.md) and [security model](SECURITY.md). Stable publication requires green checks on the exact final source and documented device validation. Multiplayer remains outside the 1.0 scope. There are no runtime third-party packages, accounts or online leaderboards.
 
 ## Licence
 

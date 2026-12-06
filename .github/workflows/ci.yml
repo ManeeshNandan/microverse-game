@@ -7,11 +7,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - run: node --check tutorial.mjs && node --check backup.mjs && node --check save.mjs && node --check campaign.mjs && node --check profile.mjs && node --check engine.mjs && node --check game.mjs && node --check sw.js
       - run: node --test tests/*.test.mjs
+      - run: node tests/benchmark.mjs
+      - name: Audit pinned browser test dependency
+        run: |
+          npm init -y >/dev/null
+          npm install --save-dev --save-exact --ignore-scripts playwright@1.58.2
+          npm audit --audit-level=high
   browser:
     strategy:
       fail-fast: false
@@ -23,6 +31,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
