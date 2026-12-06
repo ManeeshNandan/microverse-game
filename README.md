@@ -15,7 +15,9 @@ A mobile-first, open-source microscopic survival game. Explore a procedurally po
 - Touch joystick, keyboard controls and a dash ability.
 - Three distinct biomes, toxic blooms and a live minimap.
 - Abyss Leviathan boss encounters starting at generation 4. Dash into the boss to deal damage; each dash can hit once. Further encounters unlock three generations after a defeat.
-- Three playable species: Amoeba (regeneration), Flagellate (venom slow), Tardigrade (shield).
+- Five playable species: Amoeba (regeneration), Flagellate (venom slow), Tardigrade (shield), plus unlockable Ciliate (nutrient magnet) and Rotifer (overdrive).
+- Five sequential campaign missions with fixed seeds, local completion records and species rewards.
+- Lifetime statistics for ended runs, and a fictional in-game organism index.
 - Relaxed, Normal and Hard difficulty; separate local best scores by difficulty.
 - Four advanced mutation branches, each unlocked after two ranks in its prerequisite.
 - Daily UTC seeded challenge (Amoeba, Normal, 2,000 points) with a separate local daily record; no online leaderboard.
@@ -66,7 +68,7 @@ Under Settings → Pages → Build and deployment, select **Deploy from a branch
 
 ## Release status
 
-v0.4.0 adds enemy archetypes, rotating bosses, environmental events, cosmetic progression and browser smoke tests. Multiplayer and permanent stat progression remain future scope. This is a development release. Browser support and mobile installation need broader real-device validation.
+v0.5.0 adds campaign missions, unlockable organisms, persistent statistics and the organism index. Multiplayer, save/resume of active runs, and permanent stat upgrades remain future scope. This is a development release. Browser support and mobile installation need broader real-device validation.
 
 ## Licence
 

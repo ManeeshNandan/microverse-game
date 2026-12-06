@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.5.0
+
+- Five sequential seeded campaign missions with persistent unlocks.
+- Ciliate nutrient magnet and Rotifer overdrive abilities.
+- Persistent completed-run lifetime statistics and organism index.
+- Eight additional unit tests and expanded browser smoke coverage.
+- New cache version for offline gameplay.
+
 ## v0.4.0
 
 - Grazer, hunter and sentinel archetypes with distinct movement and damage.
