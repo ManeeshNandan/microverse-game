@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.0.0 — final source staging
+
+- Promote the qualified RC1 feature set without adding gameplay changes.
+- Final version and offline-cache identifiers; corresponding exact-version checks.
+- Release notes and publication checklist. The official tag remains gated on final validation.
+
 ## v1.0.0-rc.1
 
 - Scope-specific offline caches, fresh install requests and cached root navigation with query strings.

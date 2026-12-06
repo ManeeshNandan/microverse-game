@@ -104,7 +104,7 @@ try{
   await page.evaluate(()=>navigator.serviceWorker.ready.then(()=>true));
   await page.waitForFunction(()=>!!navigator.serviceWorker.controller,{},{timeout:15000});
   assert.deepEqual(await page.evaluate(()=>window.cspErrors),[]);
-  const cacheState=await page.evaluate(async()=>{const names=await caches.keys();const name=names.find(n=>n.endsWith('v1.0.0-rc.1'));const c=await caches.open(name);return {name,count:(await c.keys()).length};});
+  const cacheState=await page.evaluate(async()=>{const names=await caches.keys();const name=names.find(n=>n.endsWith('v1.0.0'));const c=await caches.open(name);return {name,count:(await c.keys()).length};});
   assert.ok(cacheState.name.includes(encodeURIComponent(url)));assert.equal(cacheState.count,14);
   const closed=once(server,'close');server.close();server.closeAllConnections();await closed;activeServer=null;
   await assert.rejects(fetch(url));

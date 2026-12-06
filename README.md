@@ -8,9 +8,7 @@ A mobile-first, open-source microscopic survival game. Explore a procedurally po
 
 ## Play
 
-[Play MicroVerse](https://maneeshnandan.github.io/microverse-game/) after enabling GitHub Pages in the repository settings. No account, installation, backend or external assets required.
-
-
+[Play MicroVerse](https://maneeshnandan.github.io/microverse-game/) (requires GitHub Pages deployment). No account, installation, backend or external assets required.
 
 ## Features
 
@@ -76,7 +74,7 @@ Under Settings → Pages → Build and deployment, select **Deploy from a branch
 
 ## Release status
 
-**v1.0.0-rc.1** is the first feature-frozen release candidate. See [release qualification](docs/RELEASE.md) and [security model](SECURITY.md). Stable publication requires green checks on the exact final source and documented device validation. Multiplayer remains outside the 1.0 scope. There are no runtime third-party packages, accounts or online leaderboards.
+**v1.0.0** source is feature-frozen and staged for release. See [release notes](docs/RELEASE_NOTES.md), [release qualification](docs/RELEASE.md) and [security model](SECURITY.md). Official stable publication is gated on the final commit's CI and documented manual verification. Multiplayer remains outside the 1.0 scope. There are no runtime third-party packages, accounts or online leaderboards.
 
 ## Licence
 
