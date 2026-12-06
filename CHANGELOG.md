@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.6.0
+
+- Explicit survival checkpoints with validated versioned state and RNG restoration.
+- 120-second Time Attack and separate local records.
+- Persistent sound, vibration and particle preferences.
+- Six additional unit tests and expanded browser smoke coverage.
+
 ## v0.5.0
 
 - Five sequential seeded campaign missions with persistent unlocks.

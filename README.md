@@ -18,6 +18,9 @@ A mobile-first, open-source microscopic survival game. Explore a procedurally po
 - Five playable species: Amoeba (regeneration), Flagellate (venom slow), Tardigrade (shield), plus unlockable Ciliate (nutrient magnet) and Rotifer (overdrive).
 - Five sequential campaign missions with fixed seeds, local completion records and species rewards.
 - Lifetime statistics for ended runs, and a fictional in-game organism index.
+- One explicit survival save checkpoint, preserving mutations, position, enemy population, boss state and deterministic RNG. Resume consumes the checkpoint; daily, campaign and Time Attack runs cannot be saved.
+- 120-second Time Attack with fixed species and difficulty, independent local best score.
+- Persistent sound, vibration and particle preferences.
 - Relaxed, Normal and Hard difficulty; separate local best scores by difficulty.
 - Four advanced mutation branches, each unlocked after two ranks in its prerequisite.
 - Daily UTC seeded challenge (Amoeba, Normal, 2,000 points) with a separate local daily record; no online leaderboard.
@@ -68,7 +71,7 @@ Under Settings → Pages → Build and deployment, select **Deploy from a branch
 
 ## Release status
 
-v0.5.0 adds campaign missions, unlockable organisms, persistent statistics and the organism index. Multiplayer, save/resume of active runs, and permanent stat upgrades remain future scope. This is a development release. Browser support and mobile installation need broader real-device validation.
+v0.6.0 adds survival save/resume, Time Attack and game preferences. Multiplayer, progress export/import and advanced boss attacks remain future scope. This is a development release. Browser support and mobile installation need broader real-device validation.
 
 ## Licence
 
