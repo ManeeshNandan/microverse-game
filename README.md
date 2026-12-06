@@ -15,7 +15,11 @@ A mobile-first, open-source microscopic survival game. Explore a procedurally po
 - Touch joystick, keyboard controls and a dash ability.
 - Three distinct biomes, toxic blooms and a live minimap.
 - Abyss Leviathan boss encounters starting at generation 4. Dash into the boss to deal damage; each dash can hit once. Further encounters unlock three generations after a defeat.
-- Five achievements persisted locally in the Field Journal.
+- Three playable species: Amoeba (regeneration), Flagellate (venom slow), Tardigrade (shield).
+- Relaxed, Normal and Hard difficulty; separate local best scores by difficulty.
+- Four advanced mutation branches, each unlocked after two ranks in its prerequisite.
+- Daily UTC seeded challenge (Amoeba, Normal, 2,000 points) with a separate local daily record; no online leaderboard.
+- Eight achievements persisted locally in the Field Journal.
 - 24 roaming AI organisms and 210 replenishing nutrients in a bounded arena.
 - Four repeatable mutations: speed, vitality, metabolism and dash cooldown.
 - Procedural world population, predator/prey interactions and personal best scores.
@@ -25,6 +29,7 @@ A mobile-first, open-source microscopic survival game. Explore a procedurally po
 | --- | --- | --- |
 | Move | Drag on arena | WASD / arrows |
 | Dash | Dash button | Space |
+| Special ability | Special button | E |
 | Pause | Pause button | Escape |
 
 ## Run locally
@@ -55,7 +60,7 @@ Under Settings → Pages → Build and deployment, select **Deploy from a branch
 
 ## Release status
 
-v0.2.0 adds exploration, environmental hazards, boss combat and persistent achievements. This is an early playable release, not a production-qualified release. Multiplayer, expanded species and persistent evolutionary trees remain future scope. Browser support and mobile installation need broader real-device validation.
+v0.3.0 adds playable species, active abilities, advanced mutation branches, difficulty settings and daily seeded challenges. This remains an early playable release. Multiplayer and permanent across-run mutation progression are future scope. Browser support and mobile installation need broader real-device validation.
 
 ## Licence
 
