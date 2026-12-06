@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.8.0
+
+- Sunlit Garden and Cryogenic Trench regions, ice pools and minimap updates.
+- Capped generation-based enemy speed scaling.
+- Two additional campaign missions, unlockable Euglena and two achievements.
+- Eight regression tests and Chromium/Firefox/WebKit CI matrix.
+- Existing checkpoint and campaign formats retained.
+
 ## v0.7.0
 
 - Three distinct telegraphed boss projectile patterns, dash and shield defense.

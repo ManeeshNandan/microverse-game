@@ -1,8 +1,8 @@
-import { chromium } from 'playwright';
+import { chromium,firefox,webkit } from 'playwright';
 import assert from 'node:assert/strict';
-const browser=await chromium.launch({headless:true});
+const name=process.env.BROWSER||'chromium';const engines={chromium,firefox,webkit};if(!Object.hasOwn(engines,name))throw Error('Unsupported browser');const browser=await engines[name].launch({headless:true});
 try{
- for(const options of [{viewport:{width:1280,height:800}},{viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:2}]){
+ for(const options of [{viewport:{width:1280,height:800}},{viewport:{width:390,height:844},...(name==='firefox'?{}:{isMobile:true}),hasTouch:true,deviceScaleFactor:2}]){
   const context=await browser.newContext(options);
   const page=await context.newPage();
   const errors=[];page.on('pageerror',err=>errors.push(err.message));
@@ -10,6 +10,7 @@ try{
   await page.locator('#start').click();
   assert.equal(await page.locator('#species-ciliate').isDisabled(),true);
   assert.equal(await page.locator('#species-rotifer').isDisabled(),true);
+  assert.equal(await page.locator('#species-euglena').isDisabled(),true);
   await page.locator('#species-tardigrade').click();
   await page.locator('#diff-relaxed').click();
   await page.locator('#launch').click();
@@ -36,6 +37,8 @@ try{
   await page.locator('#back').click();
   await page.locator('#campaign').click();
   assert.equal(await page.locator('#mission-frontier').isDisabled(),true);
+  assert.equal(await page.locator('#mission-cartography').isDisabled(),true);
+  assert.equal(await page.locator('#mission-deflection').isDisabled(),true);
   await page.locator('#mission-awakening').click();
   await page.waitForFunction(()=>document.querySelector('#challenge-progress').textContent.includes('Awakening'));
   await page.locator('#pause').click();
@@ -82,6 +85,6 @@ try{
   await page.locator('#start').waitFor({state:'visible'});
   assert.deepEqual(errors,[]);
   await context.close();
-  console.log('Browser smoke passed:',options.viewport);
+  console.log('Browser smoke passed:',name,options.viewport);
  }
 }finally{await browser.close();}
