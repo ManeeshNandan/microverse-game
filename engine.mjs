@@ -1,0 +1,19 @@
+export const SIZE=1800;
+export const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+export const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+export const radius=m=>Math.sqrt(m)*3.6;
+export const threshold=l=>8+l*5;
+export const mutations=[{id:'speed',name:'Flagellum',detail:'Swim 18% faster'},{id:'armor',name:'Cell membrane',detail:'Increase maximum vitality by 25'},{id:'digest',name:'Metabolism',detail:'Gain 25% more biomass from food'},{id:'dash',name:'Mitochondria',detail:'Reduce dash cooldown by 0.6 seconds'}];
+export function rng(seed){let s=seed>>>0;return()=>{s=(Math.imul(1664525,s)+1013904223)>>>0;return s/4294967296;};}
+export class World{
+ constructor(seed=Date.now()){this.random=rng(seed);this.player={x:SIZE/2,y:SIZE/2,mass:24,hp:100,maxHP:100,speed:150,digest:1,dashCD:3,cooldown:0,boost:0,dna:0,xp:0,level:1,score:0,heading:0};this.food=[];this.enemies=[];this.time=0;this.pending=false;this.dead=false;this.event='';for(let i=0;i<210;i++)this.food.push(this.spawnFood());for(let i=0;i<24;i++)this.enemies.push(this.spawnEnemy());}
+ point(){return {x:35+this.random()*(SIZE-70),y:35+this.random()*(SIZE-70)};}
+ spawnFood(){return {...this.point(),value:this.random()<.13?4:1,phase:this.random()*6.28};}
+ spawnEnemy(){let q=this.point();for(let i=0;i<12&&dist(q,this.player)<270;i++)q=this.point();if(dist(q,this.player)<270)q={x:this.player.x<SIZE/2?SIZE-50:50,y:50};let mass=10+this.random()*75+this.player.level*3;return {...q,mass,heading:this.random()*6.28,phase:this.random()*6.28};}
+ dash(){const p=this.player;if(this.dead||this.pending||p.cooldown>0)return false;p.cooldown=p.dashCD;p.boost=.42;return true;}
+ gain(v){const p=this.player;p.mass=Math.min(1600,p.mass+v*p.digest);p.dna+=v;p.xp+=v;p.score+=v*10;if(p.xp>=threshold(p.level))this.pending=true;}
+ evolve(id){if(!this.pending||!mutations.some(m=>m.id===id))return false;const p=this.player;p.xp-=threshold(p.level);p.level++;if(id==='speed')p.speed=Math.min(380,p.speed*1.18);if(id==='armor'){p.maxHP+=25;p.hp=Math.min(p.maxHP,p.hp+25);}if(id==='digest')p.digest+=.25;if(id==='dash')p.dashCD=Math.max(.85,p.dashCD-.6);p.hp=Math.min(p.maxHP,p.hp+15);this.pending=p.xp>=threshold(p.level);return true;}
+ step(dt,input={x:0,y:0}){if(this.dead||this.pending)return;dt=clamp(dt,0,.05);this.time+=dt;const p=this.player;this.event='';p.cooldown=Math.max(0,p.cooldown-dt);p.boost=Math.max(0,p.boost-dt);let mag=Math.hypot(input.x,input.y);if(mag>.04){let scale=Math.min(1,mag)/mag,sp=p.speed/(1+Math.max(0,radius(p.mass)-18)*.007)*(p.boost>0?2.5:1);p.x+=input.x*scale*sp*dt;p.y+=input.y*scale*sp*dt;p.heading=Math.atan2(input.y,input.x);}const pr=radius(p.mass);p.x=clamp(p.x,pr,SIZE-pr);p.y=clamp(p.y,pr,SIZE-pr);for(let i=0;i<this.food.length;i++){let f=this.food[i];if(dist(p,f)<pr+5){this.gain(f.value);p.hp=Math.min(p.maxHP,p.hp+f.value*.8);this.food[i]=this.spawnFood();this.event='Nutrients absorbed';}}
+ for(let i=0;i<this.enemies.length;i++){let e=this.enemies[i],d=dist(p,e),er=radius(e.mass);let target=Math.atan2(p.y-e.y,p.x-e.x);if(d<340){if(e.mass>p.mass*1.13)e.heading=target;else if(p.mass>e.mass*1.13)e.heading=target+Math.PI;else e.heading+=dt*.9;}else e.heading+=Math.sin(this.time*.6+e.phase)*dt*.85;let speed=(76+e.mass*.12)/(1+er*.009);e.x=clamp(e.x+Math.cos(e.heading)*speed*dt,er,SIZE-er);e.y=clamp(e.y+Math.sin(e.heading)*speed*dt,er,SIZE-er);d=dist(p,e);if(d<pr+er*.65){if(p.mass>e.mass*1.13){this.gain(Math.ceil(e.mass*.2));this.enemies[i]=this.spawnEnemy();this.event='Organism consumed';}else if(e.mass>p.mass*1.13){p.hp-=dt*(22+Math.min(45,e.mass*.23))*(p.boost>0?.3:1);this.event='Predator contact!';}else{const a=d>.001?Math.atan2(p.y-e.y,p.x-e.x):p.heading;p.x=clamp(p.x+Math.cos(a)*45*dt,pr,SIZE-pr);p.y=clamp(p.y+Math.sin(a)*45*dt,pr,SIZE-pr);}}}
+ p.hp=clamp(p.hp,0,p.maxHP);if(p.hp<=0){this.dead=true;this.pending=false;}}
+}
